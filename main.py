@@ -48,8 +48,8 @@ def create_blog(
 
 
 @app.get("/blogs")
-def get_blogs(limit:int=5,
-              page:int = 1,
+def get_blogs(limit:int=Query(2,ge=1,le=100,description="How many Blogs on 1 page(1 to 100)"),
+              page:int = Query(1,ge=1,description="Which page you want (start from 1)"),
               search:str = Query(default=""),
               db: Session = Depends(get_db) 
               ):
